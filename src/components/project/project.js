@@ -1,4 +1,4 @@
-import { TodoItem, getTodoInput } from "../todo-item/todo-item.js";
+import TodoItem from "../todo-item/todo-item.js";
 
 export class Project {
     constructor() {
@@ -6,10 +6,10 @@ export class Project {
         this.todoList = {};
     }
 
-    addTodoItem() {
+    async addTodoItem() {
         const todoItem = new TodoItem(this);
-        getTodoInput(todoItem);
-        this.todoList[todoItem.id] = todoItem;
+        let userResponse = await todoItem.getInput();
+        if(userResponse) this.todoList[todoItem.id] = todoItem;
     }
 
     deleteTodoItem(todoItemID) {

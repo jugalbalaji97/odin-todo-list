@@ -35,8 +35,8 @@ createProjectButton.addEventListener("click", (e) => {
     refresh();
 })
 
-addToDoButton.addEventListener("click", (e) => {
+addToDoButton.addEventListener("click", async (e) => {
     e.stopPropagation();
-    projects[active_project].addTodoItem();
+    await projects[active_project].addTodoItem();
     refresh();
 })
