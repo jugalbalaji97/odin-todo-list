@@ -7,9 +7,13 @@ export class Project {
     }
 
     addTodoItem() {
-        const todoItem = new TodoItem();
+        const todoItem = new TodoItem(this);
         getTodoInput(todoItem);
         this.todoList[todoItem.id] = todoItem;
+    }
+
+    deleteTodoItem(todoItemID) {
+        delete this.todoList[todoItemID];
     }
 
     render() {
